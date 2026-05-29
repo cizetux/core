@@ -181,4 +181,16 @@ public class DatabaseStoreEntitySupplier(
             logger.error(e) { "Error during import of the value $value into the cache." }
         }
     }
+
+    override suspend fun getRank(uuid: UUID): String? {
+        return supplier.getRank(uuid)?.also {
+            cache.setRank(uuid, it)
+        }
+    }
+
+    override suspend fun setRank(uuid: UUID, rank: String): Boolean {
+        return supplier.setRank(uuid, rank).also {
+            if (it) cache.setRank(uuid, rank)
+        }
+    }
 }

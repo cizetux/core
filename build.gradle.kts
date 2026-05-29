@@ -1,17 +1,19 @@
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    embeddedKotlin("jvm")
-    embeddedKotlin("plugin.serialization")
+    //embeddedKotlin("jvm")
+    //embeddedKotlin("plugin.serialization")
+    kotlin("jvm") version "2.2.20"
+    kotlin("plugin.serialization") version "2.2.0"
     id("org.jetbrains.dokka") version "1.8.20"
-    id("com.google.devtools.ksp") version "1.9.0-1.0.13"
+    id("com.google.devtools.ksp") version "2.2.20-2.0.4"
     id("io.gitlab.arturbosch.detekt") version "1.23.1"
     `java-library`
     `maven-publish`
     jacoco
 }
 
-val javaVersion get() = JavaVersion.VERSION_17
+val javaVersion get() = JavaVersion.VERSION_21
 val javaVersionString get() = javaVersion.toString()
 val javaVersionInt get() = javaVersionString.toInt()
 
@@ -125,7 +127,11 @@ val dokkaOutputDir = "${rootProject.projectDir}/dokka"
 
 tasks {
     withType<KotlinCompile> {
-        kotlinOptions.jvmTarget = javaVersionString
+       // kotlinOptions.jvmTarget = javaVersionString
+
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget(javaVersionString))
+        }
     }
 
     test {

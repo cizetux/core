@@ -124,4 +124,12 @@ public class DatabaseFallbackEntitySupplier(
             emitAll(setPriority.getInvitations(guildId))
         }
     }
+
+    override suspend fun getRank(uuid: UUID): String? {
+        return getPriority.getRank(uuid) ?: setPriority.getRank(uuid)
+    }
+
+    override suspend fun setRank(uuid: UUID, rank: String): Boolean {
+        return setPriority.setRank(uuid, rank)
+    }
 }

@@ -3,6 +3,8 @@ package com.github.rushyverse.core.supplier.database
 import com.github.rushyverse.core.data.IFriendService
 import com.github.rushyverse.core.data.IGuildService
 import com.github.rushyverse.core.data.IPlayerService
+import com.github.rushyverse.core.data.IReportService
+import com.github.rushyverse.core.data.ISanctionService
 
 /**
  * A class that will defer the requesting of entities to a [supplier].
@@ -36,7 +38,7 @@ public interface IDatabaseStrategizable {
  * @see DatabaseStoreEntitySupplier
  * @see DatabaseFallbackEntitySupplier
  */
-public interface IDatabaseEntitySupplier : IFriendService, IGuildService, IPlayerService {
+public interface IDatabaseEntitySupplier : IFriendService, IGuildService, IPlayerService, IReportService, ISanctionService {
 
     public companion object {
 

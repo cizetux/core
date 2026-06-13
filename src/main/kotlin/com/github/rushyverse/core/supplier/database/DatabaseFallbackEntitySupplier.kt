@@ -3,6 +3,9 @@ package com.github.rushyverse.core.supplier.database
 import com.github.rushyverse.core.data.Guild
 import com.github.rushyverse.core.data.GuildInvite
 import com.github.rushyverse.core.data.GuildMember
+import com.github.rushyverse.core.data.Player
+import com.github.rushyverse.core.data.Report
+import com.github.rushyverse.core.data.Sanction
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.onEmpty
@@ -131,5 +134,50 @@ public class DatabaseFallbackEntitySupplier(
 
     override suspend fun setRank(uuid: UUID, rank: String): Boolean {
         return setPriority.setRank(uuid, rank)
+    }
+
+    override suspend fun getPlayer(uuid: UUID): Player? {
+        return getPriority.getPlayer(uuid) ?: setPriority.getPlayer(uuid)
+    }
+
+    override suspend fun addReport(reporterUuid: UUID, reportedUuid: UUID, reason: String): Boolean {
+        return setPriority.addReport(reporterUuid, reportedUuid, reason)
+    }
+
+    override suspend fun getReports(reportedUuid: UUID): List<Report> {
+        return getPriority.getReports(reportedUuid).ifEmpty {
+            setPriority.getReports(reportedUuid)
+        }
+    }
+
+    override suspend fun getReportCount(reportedUuid: UUID): Int {
+        return getPriority.getReportCount(reportedUuid).takeIf { it > 0 }
+            ?: setPriority.getReportCount(reportedUuid)
+    }
+
+    override suspend fun addSanction(playerUuid: UUID, type: String, reason: String, sanctionedBy: UUID, duration: Long?): Boolean {
+        return setPriority.addSanction(playerUuid, type, reason, sanctionedBy, duration)
+    }
+
+    override suspend fun getSanctions(playerUuid: UUID): List<Sanction> {
+        return getPriority.getSanctions(playerUuid).ifEmpty {
+            setPriority.getSanctions(playerUuid)
+        }
+    }
+
+    override suspend fun getActiveSanction(playerUuid: UUID, type: String): Sanction? {
+        return getPriority.getActiveSanction(playerUuid, type) ?: setPriority.getActiveSanction(playerUuid, type)
+    }
+
+    override suspend fun revokeSanction(playerUuid: UUID, type: String): Boolean {
+        return setPriority.revokeSanction(playerUuid, type)
+    }
+
+    override suspend fun isBanned(playerUuid: UUID): Boolean {
+        return getPriority.isBanned(playerUuid) || setPriority.isBanned(playerUuid)
+    }
+
+    override suspend fun isMuted(playerUuid: UUID): Boolean {
+        return getPriority.isMuted(playerUuid) || setPriority.isMuted(playerUuid)
     }
 }

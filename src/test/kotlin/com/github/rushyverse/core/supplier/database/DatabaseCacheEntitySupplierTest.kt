@@ -33,7 +33,10 @@ class DatabaseCacheEntitySupplierTest {
         guildCacheService = mockk()
         val configuration = DatabaseSupplierConfiguration(
             friendCacheService to mockk(),
-            guildCacheService to mockk()
+            guildCacheService to mockk(),
+            mockk<IPlayerCacheService>() to mockk(),
+            mockk<IReportCacheService>() to mockk(),
+            mockk<ISanctionCacheService>() to mockk(),
         )
         cacheEntitySupplier = DatabaseCacheEntitySupplier(configuration)
     }

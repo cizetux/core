@@ -1,7 +1,6 @@
 package com.github.rushyverse.core.data
 
 import com.github.rushyverse.core.cache.AbstractCacheService
-import com.github.rushyverse.core.cache.AbstractCacheService.Companion.DEFAULT_PREFIX_KEY_USER_CACHE
 import com.github.rushyverse.core.cache.CacheClient
 import com.github.rushyverse.core.supplier.database.DatabaseSupplierConfiguration
 import com.github.rushyverse.core.supplier.database.IDatabaseEntitySupplier
@@ -19,7 +18,8 @@ import java.util.UUID
 public data class Player(
     @KomapperId
     val uuid: UUID,
-    val rank: String = "PLAYER"
+    val rank: String = "PLAYER",
+    val firstJoin: java.time.LocalDateTime = java.time.LocalDateTime.now()
 )
 
 public class PlayerDatabaseService(
@@ -43,6 +43,14 @@ public class PlayerDatabaseService(
             .single(player)
         return database.runQuery(query) > 0
     }
+
+    override suspend fun getPlayer(uuid: UUID): Player? {
+        val meta = _Player.player
+        val query = QueryDsl.from(meta).where {
+            meta.uuid eq uuid
+        }.limit(1)
+        return database.runQuery(query).firstOrNull()
+    }
 }
 
 public class PlayerCacheService(
@@ -64,15 +72,17 @@ public class PlayerCacheService(
             connection.set(key, value) != null
         }
     }
+
+    override suspend fun getPlayer(uuid: UUID): Player? = null
 }
 
 public interface IPlayerService {
 
     public suspend fun getRank(uuid: UUID): String?
-
     public suspend fun setRank(uuid: UUID, rank: String): Boolean
-
+    public suspend fun getPlayer(uuid: UUID): Player?
 }
+
 
 public interface IPlayerCacheService : IPlayerService
 

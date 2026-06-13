@@ -7,6 +7,9 @@ import com.github.rushyverse.core.data.FriendCacheService
 import com.github.rushyverse.core.data.IFriendCacheService
 import com.github.rushyverse.core.data.IFriendDatabaseService
 import com.github.rushyverse.core.data.IGuildCacheService
+import com.github.rushyverse.core.data.IPlayerCacheService
+import com.github.rushyverse.core.data.IReportCacheService
+import com.github.rushyverse.core.data.ISanctionCacheService
 import com.github.rushyverse.core.serializer.UUIDSerializer
 import com.github.rushyverse.core.supplier.database.DatabaseSupplierConfiguration
 import io.lettuce.core.RedisURI
@@ -79,6 +82,9 @@ class FriendCacheServiceTest {
             configuration = DatabaseSupplierConfiguration(
                 cacheServiceMock to databaseService,
                 mockk<IGuildCacheService>() to mockk(),
+                mockk<IPlayerCacheService>() to mockk(),
+                mockk<IReportCacheService>() to mockk(),
+                mockk<ISanctionCacheService>() to mockk(),
             )
         }
 

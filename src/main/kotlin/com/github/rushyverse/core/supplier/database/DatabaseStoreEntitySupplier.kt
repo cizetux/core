@@ -3,6 +3,9 @@ package com.github.rushyverse.core.supplier.database
 import com.github.rushyverse.core.data.Guild
 import com.github.rushyverse.core.data.GuildInvite
 import com.github.rushyverse.core.data.GuildMember
+import com.github.rushyverse.core.data.Player
+import com.github.rushyverse.core.data.Report
+import com.github.rushyverse.core.data.Sanction
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.*
@@ -192,5 +195,45 @@ public class DatabaseStoreEntitySupplier(
         return supplier.setRank(uuid, rank).also {
             if (it) cache.setRank(uuid, rank)
         }
+    }
+
+    override suspend fun getPlayer(uuid: UUID): Player? {
+        return supplier.getPlayer(uuid)
+    }
+
+    override suspend fun addReport(reporterUuid: UUID, reportedUuid: UUID, reason: String): Boolean {
+        return supplier.addReport(reporterUuid, reportedUuid, reason)
+    }
+
+    override suspend fun getReports(reportedUuid: UUID): List<Report> {
+        return supplier.getReports(reportedUuid)
+    }
+
+    override suspend fun getReportCount(reportedUuid: UUID): Int {
+        return supplier.getReportCount(reportedUuid)
+    }
+
+    override suspend fun addSanction(playerUuid: UUID, type: String, reason: String, sanctionedBy: UUID, duration: Long?): Boolean {
+        return supplier.addSanction(playerUuid, type, reason, sanctionedBy, duration)
+    }
+
+    override suspend fun getSanctions(playerUuid: UUID): List<Sanction> {
+        return supplier.getSanctions(playerUuid)
+    }
+
+    override suspend fun getActiveSanction(playerUuid: UUID, type: String): Sanction? {
+        return supplier.getActiveSanction(playerUuid, type)
+    }
+
+    override suspend fun revokeSanction(playerUuid: UUID, type: String): Boolean {
+        return supplier.revokeSanction(playerUuid, type)
+    }
+
+    override suspend fun isBanned(playerUuid: UUID): Boolean {
+        return supplier.isBanned(playerUuid)
+    }
+
+    override suspend fun isMuted(playerUuid: UUID): Boolean {
+        return supplier.isMuted(playerUuid)
     }
 }
